@@ -9,10 +9,90 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="style.css?v=12">
+    <link rel="stylesheet" href="style.css?v=13">
 </head>
 
-<body>
+<body class="auth-verification">
+
+    <!-- ============================= -->
+    <!-- ÉCRAN DE CONNEXION -->
+    <!-- ============================= -->
+
+    <div id="chargementAuth" class="chargement-auth" role="status">
+        <span class="chargeur-sombre" aria-hidden="true"></span>
+        <span class="visuellement-cache">Vérification de la connexion…</span>
+    </div>
+
+    <main id="ecranConnexion" class="connexion" hidden>
+
+        <section class="connexion-visuel" aria-hidden="true">
+            <div class="connexion-visuel-contenu">
+                <p class="surtitre">Votre dressing, dans le cloud</p>
+                <p class="connexion-citation">
+                    «&nbsp;Le style, c'est une façon de dire qui vous êtes
+                    sans avoir à parler.&nbsp;»
+                </p>
+            </div>
+            <div class="connexion-cartes">
+                <div class="hero-carte hero-carte-1">
+                    <span class="hero-nuancier" style="--teinte: #e9dccb"></span>
+                    <span class="hero-etiquette">Beige</span>
+                </div>
+                <div class="hero-carte hero-carte-2">
+                    <span class="hero-nuancier" style="--teinte: #5b4334"></span>
+                    <span class="hero-etiquette">Chocolat</span>
+                </div>
+                <div class="hero-carte hero-carte-3">
+                    <span class="hero-nuancier" style="--teinte: #c9a27e"></span>
+                    <span class="hero-etiquette">Camel</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="connexion-panneau" aria-labelledby="connexionTitre">
+            <div class="connexion-carte">
+
+                <span class="logo connexion-logo">
+                    <span class="logo-marque" aria-hidden="true">O</span>
+                    OutfitPicker
+                </span>
+
+                <h1 id="connexionTitre">Bon retour&nbsp;!</h1>
+
+                <p class="connexion-texte">
+                    Connectez-vous pour retrouver votre garde-robe
+                    et composer vos tenues avec Gemini.
+                </p>
+
+                <a id="boutonConnexion" class="bouton bouton-microsoft" href="/.auth/login/aad?post_login_redirect_uri=/">
+                    <svg class="logo-microsoft" viewBox="0 0 21 21" aria-hidden="true" focusable="false">
+                        <rect x="1" y="1" width="9" height="9" fill="#f25022"/>
+                        <rect x="11" y="1" width="9" height="9" fill="#7fba00"/>
+                        <rect x="1" y="11" width="9" height="9" fill="#00a4ef"/>
+                        <rect x="11" y="11" width="9" height="9" fill="#ffb900"/>
+                    </svg>
+                    Se connecter avec Microsoft
+                </a>
+
+                <p class="connexion-note">
+                    <span aria-hidden="true">🔒</span>
+                    Réservé aux comptes de l'université.
+                    Votre mot de passe reste chez Microsoft.
+                </p>
+
+                <ul class="connexion-etapes" aria-label="Fonctionnement">
+                    <li><span>01</span> Ajoutez vos vêtements</li>
+                    <li><span>02</span> Choisissez l'occasion</li>
+                    <li><span>03</span> Découvrez votre look</li>
+                </ul>
+
+            </div>
+
+            <p class="connexion-pied">&copy; 2026 OutfitPicker - Projet Cloud Azure</p>
+        </section>
+
+    </main>
+
 
     <a class="lien-evitement" href="#garde-robe">Aller à la garde-robe</a>
 
@@ -28,11 +108,22 @@
                 <a href="#accueil">Accueil</a>
                 <a href="#garde-robe">Ma garde-robe</a>
                 <a href="#evenements" class="navigation-cta">Choisir ma tenue</a>
+
+                <div id="menuUtilisateur" class="utilisateur" hidden>
+                    <span id="avatarUtilisateur" class="utilisateur-avatar" aria-hidden="true"></span>
+                    <span id="nomUtilisateur" class="utilisateur-nom"></span>
+                    <a id="boutonDeconnexion" class="utilisateur-deconnexion" href="/.auth/logout?post_logout_redirect_uri=/" title="Se déconnecter">
+                        <svg class="icone-deconnexion" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                            <path d="M9 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h3M16 17l5-5-5-5M21 12H9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                        <span class="deconnexion-texte">Déconnexion</span>
+                    </a>
+                </div>
             </div>
         </nav>
     </header>
 
-    <main>
+    <main id="application">
 
         <!-- ============================= -->
         <!-- ACCUEIL -->
@@ -404,7 +495,7 @@
 
 
     <!-- JAVASCRIPT -->
-    <script src="script.js?v=12"></script>
+    <script src="script.js?v=13"></script>
 
 </body>
 </html>

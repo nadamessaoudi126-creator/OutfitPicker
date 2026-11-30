@@ -1863,3 +1863,330 @@ select:focus {
     top: auto;
     right: auto;
 }
+
+/* =========================================
+   CONNEXION (Microsoft Entra ID via App Service)
+   ========================================= */
+
+/* Tant que la session n'est pas vérifiée, ou si personne n'est connecté,
+   l'application elle-même reste masquée. */
+body.auth-verification .lien-evitement,
+body.auth-verification .entete,
+body.auth-verification #application,
+body.auth-verification .pied,
+body.non-connecte .lien-evitement,
+body.non-connecte .entete,
+body.non-connecte #application,
+body.non-connecte .pied {
+    display: none !important;
+}
+
+.chargement-auth {
+    display: none;
+}
+
+body.auth-verification .chargement-auth {
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+}
+
+.connexion {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+}
+
+/* Panneau visuel (gauche) */
+.connexion-visuel {
+    position: relative;
+    overflow: hidden;
+    background:
+        radial-gradient(circle at 75% 20%, rgba(201, 162, 126, 0.35), transparent 50%),
+        radial-gradient(circle at 15% 85%, rgba(138, 100, 70, 0.35), transparent 55%),
+        var(--primary);
+    color: var(--sable);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 56px;
+}
+
+.connexion-visuel .surtitre {
+    color: var(--accent-doux);
+}
+
+.connexion-citation {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-style: italic;
+    font-size: clamp(22px, 2.4vw, 32px);
+    line-height: 1.3;
+    max-width: 440px;
+    color: var(--white);
+}
+
+.connexion-cartes {
+    position: relative;
+    width: min(100%, 420px);
+    aspect-ratio: 1 / 1;
+    align-self: center;
+    margin-top: 32px;
+}
+
+.connexion-cartes .hero-carte-1 { left: 2%;  top: 2%; }
+.connexion-cartes .hero-carte-2 { right: 2%; top: 10%; }
+.connexion-cartes .hero-carte-3 { left: 30%; bottom: 0; }
+
+.connexion-cartes .hero-carte {
+    width: 40%;
+    box-shadow: 0 24px 50px -20px rgba(0, 0, 0, 0.55);
+}
+
+/* Panneau de connexion (droite) */
+.connexion-panneau {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 28px;
+    padding: 48px 28px;
+    background:
+        radial-gradient(circle at 80% 10%, rgba(201, 162, 126, 0.18), transparent 45%),
+        var(--background);
+}
+
+.connexion-carte {
+    width: min(100%, 420px);
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    box-shadow: var(--ombre-carte);
+    padding: 44px 40px 36px;
+    animation: apparaitre 0.6s cubic-bezier(.2, .7, .3, 1) both;
+}
+
+@keyframes apparaitre {
+    from { opacity: 0; transform: translateY(14px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+.connexion-logo {
+    margin-bottom: 30px;
+}
+
+.connexion-carte h1 {
+    font-size: clamp(32px, 4vw, 42px);
+    margin-bottom: 10px;
+}
+
+.connexion-texte {
+    color: var(--muted);
+    margin-bottom: 30px;
+}
+
+.bouton-microsoft {
+    width: 100%;
+    background: var(--primary);
+    color: var(--white);
+    padding: 16px 24px;
+    box-shadow: 0 14px 28px -16px rgba(48, 39, 32, 0.8);
+}
+
+.bouton-microsoft:hover {
+    background: var(--accent);
+}
+
+.logo-microsoft {
+    width: 20px;
+    height: 20px;
+    flex: none;
+    background: var(--white);
+    padding: 2px;
+    border-radius: 4px;
+}
+
+.connexion-note {
+    margin-top: 16px;
+    font-size: 13px;
+    color: var(--muted);
+    text-align: center;
+}
+
+.connexion-etapes {
+    list-style: none;
+    margin-top: 28px;
+    padding-top: 22px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px 18px;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.connexion-etapes span {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-style: italic;
+    color: var(--accent);
+    margin-right: 3px;
+}
+
+.connexion-pied {
+    font-size: 13px;
+    color: var(--muted);
+}
+
+/* Utilisateur connecté dans la navigation */
+.utilisateur {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-left: 10px;
+    padding-left: 14px;
+    border-left: 1px solid var(--border);
+}
+
+.utilisateur-avatar {
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: var(--sable);
+    color: var(--primary);
+    font-weight: 700;
+    font-size: 14px;
+}
+
+.utilisateur-nom {
+    font-size: 14px;
+    font-weight: 600;
+    max-width: 160px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.icone-deconnexion {
+    width: 15px;
+    height: 15px;
+    flex: none;
+}
+
+.navigation-liens a.utilisateur-deconnexion {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    color: var(--muted);
+    padding: 7px 12px;
+    border: 1px solid var(--border);
+}
+
+.navigation-liens a.utilisateur-deconnexion:hover {
+    color: var(--danger);
+    border-color: var(--danger);
+    background: transparent;
+}
+
+@media (max-width: 980px) {
+    .connexion {
+        grid-template-columns: 1fr;
+    }
+
+    .connexion-visuel {
+        padding: 32px 28px 0;
+        min-height: 0;
+    }
+
+    .connexion-cartes {
+        width: min(100%, 300px);
+        margin-top: 12px;
+        margin-bottom: -60px;
+    }
+
+    .connexion-panneau {
+        position: relative;
+        padding-top: 0;
+        background: transparent;
+    }
+}
+
+@media (max-width: 650px) {
+    .connexion-visuel {
+        padding: 24px 16px 0;
+    }
+
+    .connexion-citation {
+        font-size: 20px;
+    }
+
+    .connexion-cartes {
+        width: min(100%, 240px);
+    }
+
+    .connexion-panneau {
+        padding: 0 16px 28px;
+    }
+
+    .connexion-carte {
+        padding: 32px 22px 26px;
+    }
+
+    .utilisateur {
+        margin-left: 4px;
+        padding-left: 8px;
+    }
+
+    .utilisateur-nom {
+        display: none;
+    }
+
+    .navigation-liens a.utilisateur-deconnexion {
+        display: inline-flex;
+        padding: 8px;
+    }
+
+    .deconnexion-texte {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0 0 0 0);
+        white-space: nowrap;
+    }
+
+    .utilisateur-avatar {
+        display: none;
+    }
+}
+
+.chargement-auth .chargeur-sombre {
+    display: block;
+    width: 30px;
+    height: 30px;
+    border-width: 3px;
+}
+
+@media (max-width: 380px) {
+    .logo {
+        font-size: 17px;
+        gap: 6px;
+    }
+
+    .navigation-liens a.navigation-cta {
+        padding: 7px 9px;
+        font-size: 12px;
+    }
+
+    .utilisateur {
+        border-left: 0;
+        padding-left: 0;
+        margin-left: 0;
+    }
+}
+
+.navigation-liens a {
+    white-space: nowrap;
+}

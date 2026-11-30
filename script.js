@@ -1533,10 +1533,123 @@ async function initialiserApplication() {
 }
 
 // ==========================================
+// CONNEXION (App Service Authentication / Microsoft Entra ID)
+// ==========================================
+
+// Renvoie l'utilisateur connecté, ou null si personne n'est connecté.
+// Important : cette vérification sert à l'affichage. Elle ne remplace pas
+// une protection côté serveur.
+async function verifierConnexion() {
+
+    const hote = window.location.hostname;
+    const enLocal =
+        window.location.protocol === "file:" ||
+        hote === "localhost" ||
+        hote === "127.0.0.1";
+
+    // En local, /.auth n'existe pas : on garde le site utilisable pour développer.
+    if (enLocal) {
+        return { nom: "Mode local", local: true };
+    }
+
+    let reponse;
+
+    try {
+        reponse = await fetch("/.auth/me", {
+            credentials: "same-origin",
+            cache: "no-store",
+            headers: { Accept: "application/json" }
+        });
+    } catch (error) {
+        // Par exemple une redirection vers Microsoft : personne n'est connecté.
+        return null;
+    }
+
+    // 404 : l'authentification App Service n'est pas activée sur ce site.
+    if (reponse.status === 404) {
+        return { nom: "", sansAuthentification: true };
+    }
+
+    if (!reponse.ok) {
+        return null;
+    }
+
+    let donnees;
+
+    try {
+        donnees = await reponse.json();
+    } catch (error) {
+        return null;
+    }
+
+    if (!Array.isArray(donnees) || donnees.length === 0) {
+        return null;
+    }
+
+    const session = donnees[0];
+    const revendications = Array.isArray(session.user_claims) ? session.user_claims : [];
+    const lire = (type) => {
+        const trouvee = revendications.find((claim) => claim.typ === type);
+        return trouvee ? String(trouvee.val || "").trim() : "";
+    };
+
+    const nom =
+        lire("name") ||
+        lire("given_name") ||
+        lire("preferred_username") ||
+        String(session.user_id || "").trim() ||
+        "Utilisateur";
+
+    return { nom };
+}
+
+function afficherEcranConnexion() {
+    document.body.classList.remove("auth-verification");
+    document.body.classList.add("non-connecte");
+    document.getElementById("ecranConnexion").hidden = false;
+    document.title = "Connexion - OutfitPicker";
+
+    // Revenir sur la page actuelle après la connexion Microsoft
+    const retour = window.location.pathname || "/";
+    document.getElementById("boutonConnexion").href =
+        "/.auth/login/aad?post_login_redirect_uri=" + encodeURIComponent(retour);
+}
+
+function afficherUtilisateur(utilisateur) {
+    document.body.classList.remove("auth-verification", "non-connecte");
+    document.getElementById("ecranConnexion").hidden = true;
+
+    // Pas de nom ni de déconnexion si l'authentification n'est pas active
+    if (utilisateur.sansAuthentification) {
+        return;
+    }
+
+    const nom = utilisateur.nom;
+    document.getElementById("nomUtilisateur").textContent = nom;
+    document.getElementById("avatarUtilisateur").textContent =
+        nom.charAt(0).toUpperCase() || "?";
+    document.getElementById("menuUtilisateur").title = nom;
+    document.getElementById("boutonDeconnexion").hidden = Boolean(utilisateur.local);
+    document.getElementById("menuUtilisateur").hidden = false;
+}
+
+// ==========================================
 // DEMARRAGE
 // ==========================================
 
+async function demarrer() {
+    const utilisateur = await verifierConnexion();
+
+    if (!utilisateur) {
+        afficherEcranConnexion();
+        return;
+    }
+
+    afficherUtilisateur(utilisateur);
+    await initialiserApplication();
+}
+
 document.addEventListener(
     "DOMContentLoaded",
-    initialiserApplication
+    demarrer
 );
