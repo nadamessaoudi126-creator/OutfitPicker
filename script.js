@@ -105,7 +105,12 @@ function normaliser(valeur) {
 }
 
 function urlPhoto(filename) {
-    return `${API_BASE}/photo/${encodeURIComponent(filename)}`;
+    // Les nouvelles photos sont dans un dossier par utilisateur (« u-xxx/fichier »)
+    const chemin = String(filename || "")
+        .split("/")
+        .map(encodeURIComponent)
+        .join("/");
+    return `${API_BASE}/photo/${chemin}`;
 }
 
 // Version détourée (fond transparent) si elle existe, sinon l'originale
