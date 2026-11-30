@@ -113,10 +113,20 @@ function urlPhotoVetement(vetement) {
     return urlPhoto(vetement.photo_detouree || vetement.photo);
 }
 
+// Compte Microsoft connecté (rempli au démarrage par verifierConnexion)
+let utilisateurCourant = null;
+const EN_TETE_UTILISATEUR = "X-OutfitPicker-Utilisateur";
+
 async function appelerAPI(route, options = {}) {
+    // Chaque appel indique à la Function à qui appartient la garde-robe
+    const entetes = new Headers(options.headers || {});
+    if (utilisateurCourant && utilisateurCourant.email) {
+        entetes.set(EN_TETE_UTILISATEUR, utilisateurCourant.email);
+    }
+
     const reponse = await fetch(
         `${API_BASE}/${route}`,
-        options
+        { ...options, headers: entetes }
     );
 
     if (!reponse.ok) {
@@ -1549,7 +1559,7 @@ async function verifierConnexion() {
 
     // En local, /.auth n'existe pas : on garde le site utilisable pour développer.
     if (enLocal) {
-        return { nom: "Mode local", local: true };
+        return { nom: "Mode local", email: "dev@outfitpicker.local", id: "", local: true };
     }
 
     let reponse;
@@ -1593,14 +1603,26 @@ async function verifierConnexion() {
         return trouvee ? String(trouvee.val || "").trim() : "";
     };
 
+    // Email du compte : sert d'identifiant de garde-robe côté Function
+    const email = [
+        lire("preferred_username"),
+        lire("email"),
+        lire("http://schemas.xmlsoap.org/ws/2005/05/identity/claims/emailaddress"),
+        lire("http://schemas.xmlsoap.org/ws/2005/05/identity/claims/upn"),
+        String(session.user_id || "").trim()
+    ].find((valeur) => valeur.includes("@")) || "";
+
+    const id =
+        lire("http://schemas.microsoft.com/identity/claims/objectidentifier") ||
+        lire("oid");
+
     const nom =
         lire("name") ||
         lire("given_name") ||
-        lire("preferred_username") ||
-        String(session.user_id || "").trim() ||
+        email ||
         "Utilisateur";
 
-    return { nom };
+    return { nom, email: email.toLowerCase(), id };
 }
 
 function afficherEcranConnexion() {
@@ -1645,7 +1667,18 @@ async function demarrer() {
         return;
     }
 
+    utilisateurCourant = utilisateur;
     afficherUtilisateur(utilisateur);
+
+    // Mémoriser la connexion (table « utilisateurs ») sans bloquer l'affichage
+    if (utilisateur.email && !utilisateur.local) {
+        appelerAPI("enregistrer-utilisateur", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ nom: utilisateur.nom, id: utilisateur.id || "" })
+        }).catch(() => {});
+    }
+
     await initialiserApplication();
 }
 
