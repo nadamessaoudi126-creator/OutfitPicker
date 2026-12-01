@@ -1,27 +1,32 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap');
 
 /* =========================================
    PALETTE & VARIABLES
    ========================================= */
 
 :root {
-    --primary: #302720;        /* brun profond : texte et boutons */
-    --accent: #8a6446;         /* marron accessible (AA sur blanc) */
-    --accent-doux: #c9a27e;    /* camel décoratif */
-    --sable: #efe6db;          /* beige */
-    --sable-clair: #f6f0e8;
-    --background: #faf8f5;
-    --white: #ffffff;
-    --text: #302720;
-    --muted: #6b635c;          /* AA sur fond clair */
-    --border: #e6ddd2;
-    --danger: #a23b2c;
-    --succes: #3f6b4a;
+    --primary: #3b1f1a;        /* brun chocolat : texte et éléments forts */
+    --accent: #a84a66;         /* vieux rose (AA sur fond clair) */
+    --accent-doux: #efbfcd;    /* rose poudré décoratif */
+    --sable: #fbe3ea;
+    --sable-clair: #fff5f8;
+    --background: #fdf0f4;
+    --white: #fffafb;
+    --text: #3b1f1a;
+    --muted: #7d5a5f;          /* AA sur fond clair */
+    --border: #f2d3dd;
+    --danger: #b3263a;
+    --succes: #3f7a5a;
 
-    --rayon: 18px;
-    --rayon-petit: 10px;
-    --ombre-douce: 0 10px 30px -12px rgba(48, 39, 32, 0.18);
-    --ombre-carte: 0 2px 6px rgba(48, 39, 32, 0.05), 0 18px 40px -24px rgba(48, 39, 32, 0.25);
+    --degrade: linear-gradient(135deg, #cf6d88 0%, #b04c6a 100%);
+    --fond-fort: var(--degrade);
+    --clair-photo: linear-gradient(160deg, #fff7f9 0%, #fbe8ef 100%);
+
+    --rayon: 24px;
+    --rayon-petit: 14px;
+    --ombre-douce: 0 12px 30px -14px rgba(160, 70, 100, 0.3);
+    --ombre-carte: 0 2px 6px rgba(160, 70, 100, 0.06), 0 18px 40px -24px rgba(160, 70, 100, 0.35);
     --transition: 0.25s cubic-bezier(.2, .7, .3, 1);
 
     --hauteur-entete: 72px;
@@ -39,7 +44,7 @@ html {
 }
 
 body {
-    font-family: 'DM Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    font-family: 'Poppins', system-ui, -apple-system, 'Segoe UI', sans-serif;
     background: var(--background);
     color: var(--text);
     line-height: 1.6;
@@ -77,8 +82,8 @@ img {
     left: 12px;
     top: -60px;
     z-index: 200;
-    background: var(--primary);
-    color: var(--white);
+    background: var(--fond-fort);
+    color: #ffffff;
     padding: 10px 16px;
     border-radius: var(--rayon-petit);
     text-decoration: none;
@@ -135,9 +140,9 @@ button {
 }
 
 .bouton-principal {
-    background: var(--primary);
-    color: var(--white);
-    box-shadow: 0 10px 24px -14px rgba(48, 39, 32, 0.7);
+    background: var(--fond-fort);
+    color: #ffffff;
+    box-shadow: 0 10px 24px -14px rgba(42, 22, 48, 0.7);
 }
 
 .bouton-principal:hover {
@@ -151,17 +156,17 @@ button {
 }
 
 .bouton-secondaire:hover {
-    background: var(--primary);
-    color: var(--white);
+    background: var(--fond-fort);
+    color: #ffffff;
 }
 
 .bouton-danger {
     background: var(--danger);
-    color: var(--white);
+    color: #ffffff;
 }
 
 .bouton-danger:hover {
-    background: #862f23;
+    background: #9e1f30;
 }
 
 .bouton-plein {
@@ -191,7 +196,7 @@ button {
     height: 16px;
     border-radius: 50%;
     border: 2px solid rgba(255, 255, 255, 0.4);
-    border-top-color: var(--white);
+    border-top-color: #ffffff;
     animation: rotation 0.8s linear infinite;
 }
 
@@ -211,7 +216,7 @@ button {
     position: sticky;
     top: 0;
     z-index: 100;
-    background: rgba(250, 248, 245, 0.85);
+    background: rgba(255, 250, 252, 0.85);
     backdrop-filter: saturate(160%) blur(12px);
     -webkit-backdrop-filter: saturate(160%) blur(12px);
     border-bottom: 1px solid transparent;
@@ -220,7 +225,7 @@ button {
 
 .entete.defile {
     border-bottom-color: var(--border);
-    box-shadow: 0 8px 24px -20px rgba(48, 39, 32, 0.5);
+    box-shadow: 0 8px 24px -20px rgba(42, 22, 48, 0.5);
 }
 
 .navigation {
@@ -251,7 +256,7 @@ button {
     width: 34px;
     height: 34px;
     border-radius: 50%;
-    background: var(--primary);
+    background: var(--fond-fort);
     color: var(--sable);
     font-size: 18px;
     font-style: italic;
@@ -278,8 +283,8 @@ button {
 }
 
 .navigation-liens a.navigation-cta {
-    background: var(--primary);
-    color: var(--white);
+    background: var(--fond-fort);
+    color: #ffffff;
 }
 
 .navigation-liens a.navigation-cta:hover {
@@ -384,7 +389,7 @@ button {
     width: min(100%, 440px);
     justify-self: center;
     background:
-        radial-gradient(circle at 70% 25%, rgba(201, 162, 126, 0.25), transparent 55%),
+        radial-gradient(circle at 70% 25%, rgba(214, 36, 122, 0.25), transparent 55%),
         var(--sable-clair);
     border-radius: 28px;
     border: 1px solid var(--border);
@@ -431,7 +436,7 @@ button {
     right: -14px;
     bottom: 12%;
     z-index: 4;
-    background: var(--primary);
+    background: var(--fond-fort);
     color: var(--sable);
     border-radius: 16px;
     padding: 14px 18px;
@@ -445,7 +450,7 @@ button {
 .hero-pastille strong {
     font-family: 'Playfair Display', Georgia, serif;
     font-size: 30px;
-    color: var(--white);
+    color: #ffffff;
 }
 
 .hero-pastille span {
@@ -527,7 +532,7 @@ input[type="text"]:focus,
 select:focus {
     outline: none;
     border-color: var(--accent);
-    box-shadow: 0 0 0 3px rgba(138, 100, 70, 0.22);
+    box-shadow: 0 0 0 3px rgba(142, 42, 208, 0.22);
 }
 
 .champ.invalide input,
@@ -796,7 +801,7 @@ select:focus {
 .bouton-supprimer:hover {
     color: var(--danger);
     border-color: var(--danger);
-    background: #fbf1ef;
+    background: #fdeef0;
 }
 
 .bouton-supprimer:disabled {
@@ -809,7 +814,7 @@ select:focus {
 .carte-squelette {
     border-radius: var(--rayon);
     aspect-ratio: 4 / 6;
-    background: linear-gradient(100deg, var(--sable-clair) 30%, #fbf8f4 50%, var(--sable-clair) 70%);
+    background: linear-gradient(100deg, var(--sable-clair) 30%, #fffafd 50%, var(--sable-clair) 70%);
     background-size: 200% 100%;
     animation: miroitement 1.4s ease-in-out infinite;
 }
@@ -861,10 +866,10 @@ select:focus {
 }
 
 .puce-evenement[aria-checked="true"] {
-    background: var(--primary);
+    background: var(--fond-fort);
     border-color: var(--primary);
-    color: var(--white);
-    box-shadow: 0 14px 30px -18px rgba(48, 39, 32, 0.8);
+    color: #ffffff;
+    box-shadow: 0 14px 30px -18px rgba(42, 22, 48, 0.8);
 }
 
 .puce-symbole {
@@ -890,7 +895,7 @@ select:focus {
 }
 
 .puce-evenement[aria-checked="true"] .puce-styles {
-    color: #e3d6c8;
+    color: rgba(255, 255, 255, 0.88);
 }
 
 .bouton-generer {
@@ -932,9 +937,9 @@ select:focus {
     overflow: hidden;
     isolation: isolate;
     background:
-        radial-gradient(circle at 18% 12%, rgba(201, 162, 126, 0.16), transparent 40%),
-        radial-gradient(circle at 85% 90%, rgba(201, 162, 126, 0.14), transparent 45%),
-        #fdfbf8;
+        radial-gradient(circle at 18% 12%, rgba(214, 36, 122, 0.16), transparent 40%),
+        radial-gradient(circle at 85% 90%, rgba(214, 36, 122, 0.14), transparent 45%),
+        #fffafd;
     border: 1px solid var(--border);
     box-shadow: var(--ombre-carte);
 }
@@ -946,7 +951,7 @@ select:focus {
     inset: 0;
     z-index: 0;
     pointer-events: none;
-    background-image: radial-gradient(rgba(48, 39, 32, 0.05) 1px, transparent 1px);
+    background-image: radial-gradient(rgba(42, 22, 48, 0.05) 1px, transparent 1px);
     background-size: 14px 14px;
 }
 
@@ -960,7 +965,7 @@ select:focus {
     font-family: 'Playfair Display', Georgia, serif;
     font-style: italic;
     font-size: 15px;
-    color: rgba(48, 39, 32, 0.35);
+    color: rgba(42, 22, 48, 0.35);
     pointer-events: none;
 }
 
@@ -1049,8 +1054,8 @@ select:focus {
     left: 50%;
     bottom: -6px;
     transform: translate(-50%, 6px) rotate(calc(var(--rot) * -1));
-    background: var(--primary);
-    color: var(--white);
+    background: var(--fond-fort);
+    color: #ffffff;
     font-size: 12px;
     font-weight: 600;
     padding: 4px 12px;
@@ -1262,10 +1267,10 @@ select:focus {
     align-items: flex-start;
     gap: 12px;
     padding: 14px 16px;
-    background: var(--primary);
-    color: var(--white);
+    background: var(--fond-fort);
+    color: #ffffff;
     border-radius: 14px;
-    box-shadow: 0 18px 40px -18px rgba(48, 39, 32, 0.7);
+    box-shadow: 0 18px 40px -18px rgba(42, 22, 48, 0.7);
     font-size: 14px;
     animation: toast-entree 0.3s ease both;
 }
@@ -1299,14 +1304,14 @@ select:focus {
     flex: none;
     background: none;
     border: none;
-    color: #d8cbbd;
+    color: #e5d3df;
     font-size: 18px;
     line-height: 1;
     padding: 0 2px;
 }
 
 .toast-fermer:hover {
-    color: var(--white);
+    color: #ffffff;
 }
 
 @keyframes toast-entree {
@@ -1331,11 +1336,11 @@ select:focus {
     width: 100%;
     background: var(--white);
     color: var(--text);
-    box-shadow: 0 30px 60px -20px rgba(48, 39, 32, 0.5);
+    box-shadow: 0 30px 60px -20px rgba(42, 22, 48, 0.5);
 }
 
 .modale::backdrop {
-    background: rgba(48, 39, 32, 0.45);
+    background: rgba(42, 22, 48, 0.45);
     backdrop-filter: blur(3px);
 }
 
@@ -1376,8 +1381,8 @@ select:focus {
 
 .pied {
     text-align: center;
-    background: var(--primary);
-    color: #e3d6c8;
+    background: var(--fond-fort);
+    color: rgba(255, 255, 255, 0.88);
     padding: 28px;
     margin-top: 80px;
     font-size: 14px;
@@ -1586,7 +1591,7 @@ select:focus {
     width: 16px;
     height: 16px;
     border-radius: 50%;
-    border: 2px solid rgba(48, 39, 32, 0.2);
+    border: 2px solid rgba(42, 22, 48, 0.2);
     border-top-color: var(--primary);
     animation: rotation 0.8s linear infinite;
 }
@@ -1617,8 +1622,8 @@ select:focus {
 }
 
 .badge-gemini {
-    background: var(--primary);
-    color: var(--white);
+    background: var(--fond-fort);
+    color: #ffffff;
 }
 
 .badge-secours {
@@ -1720,7 +1725,7 @@ select:focus {
 .champ.suggere input,
 .champ.suggere select {
     border-color: var(--accent-doux);
-    background-color: #fffdf9;
+    background-color: #fff6fa;
 }
 
 /* Note de style donnée par Gemini */
@@ -1772,12 +1777,12 @@ select:focus {
 /* Photo détourée (fond transparent) : ombre douce qui suit la forme */
 .collage-item.detoure {
     mix-blend-mode: normal;
-    filter: drop-shadow(0 10px 12px rgba(48, 39, 32, 0.16));
+    filter: drop-shadow(0 10px 12px rgba(42, 22, 48, 0.16));
 }
 
 .collage-item.detoure:hover,
 .collage-item.detoure.selectionne {
-    filter: drop-shadow(0 16px 18px rgba(48, 39, 32, 0.24));
+    filter: drop-shadow(0 16px 18px rgba(42, 22, 48, 0.24));
 }
 
 /* Photo non détourée : son fond clair se fond dans le papier */
@@ -1902,8 +1907,8 @@ body.auth-verification .chargement-auth {
     position: relative;
     overflow: hidden;
     background:
-        radial-gradient(circle at 75% 20%, rgba(201, 162, 126, 0.35), transparent 50%),
-        radial-gradient(circle at 15% 85%, rgba(138, 100, 70, 0.35), transparent 55%),
+        radial-gradient(circle at 75% 20%, rgba(214, 36, 122, 0.35), transparent 50%),
+        radial-gradient(circle at 15% 85%, rgba(142, 42, 208, 0.35), transparent 55%),
         var(--primary);
     color: var(--sable);
     display: flex;
@@ -1922,7 +1927,7 @@ body.auth-verification .chargement-auth {
     font-size: clamp(22px, 2.4vw, 32px);
     line-height: 1.3;
     max-width: 440px;
-    color: var(--white);
+    color: #ffffff;
 }
 
 .connexion-cartes {
@@ -1951,7 +1956,7 @@ body.auth-verification .chargement-auth {
     gap: 28px;
     padding: 48px 28px;
     background:
-        radial-gradient(circle at 80% 10%, rgba(201, 162, 126, 0.18), transparent 45%),
+        radial-gradient(circle at 80% 10%, rgba(214, 36, 122, 0.18), transparent 45%),
         var(--background);
 }
 
@@ -1986,10 +1991,10 @@ body.auth-verification .chargement-auth {
 
 .bouton-microsoft {
     width: 100%;
-    background: var(--primary);
-    color: var(--white);
+    background: var(--fond-fort);
+    color: #ffffff;
     padding: 16px 24px;
-    box-shadow: 0 14px 28px -16px rgba(48, 39, 32, 0.8);
+    box-shadow: 0 14px 28px -16px rgba(42, 22, 48, 0.8);
 }
 
 .bouton-microsoft:hover {
@@ -2189,4 +2194,893 @@ body.auth-verification .chargement-auth {
 
 .navigation-liens a {
     white-space: nowrap;
+}
+
+/* =========================================
+   THÈME DE L'APPLICATION : ROSE POUDRÉ ET PRUNE (v18)
+   Surcharges visuelles uniquement : aucune classe utilisée par le JS n'est renommée.
+   ========================================= */
+
+body {
+    background:
+        radial-gradient(900px 560px at 100% -8%, rgba(214, 36, 122, 0.09), transparent 60%),
+        radial-gradient(800px 560px at -10% 35%, rgba(142, 42, 208, 0.07), transparent 60%),
+        var(--background);
+    background-attachment: fixed;
+}
+
+h1, h2, h3 {
+    font-weight: 700;
+    color: var(--primary);
+}
+
+.texte-neon {
+    background: var(--degrade);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* Logo : cintre rose */
+.logo {
+    color: var(--primary);
+}
+
+.logo-marque {
+    background: transparent;
+    color: var(--accent);
+    width: 34px;
+    height: 34px;
+}
+
+.icone-cintre {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* Boutons */
+.bouton-principal,
+.navigation-liens a.navigation-cta {
+    background: var(--degrade);
+    color: #ffffff;
+    box-shadow: 0 12px 24px -12px rgba(190, 30, 115, 0.65);
+}
+
+.bouton-principal:hover,
+.navigation-liens a.navigation-cta:hover {
+    background: var(--degrade);
+    box-shadow: 0 16px 30px -12px rgba(190, 30, 115, 0.85);
+}
+
+.bouton-secondaire {
+    background: var(--white);
+    color: var(--primary);
+    border-color: var(--accent-doux);
+}
+
+.bouton-secondaire:hover {
+    background: var(--sable);
+    color: var(--accent);
+    border-color: var(--accent);
+}
+
+/* Navigation */
+.entete.defile {
+    background: rgba(255, 250, 252, 0.82);
+    -webkit-backdrop-filter: saturate(170%) blur(14px);
+    backdrop-filter: saturate(170%) blur(14px);
+}
+
+.navigation-liens a:hover {
+    background: var(--sable);
+    color: var(--accent);
+}
+
+/* Cartes */
+.carte,
+.vetement-card,
+.puce-evenement,
+.infos-tenue,
+.details-vetement {
+    border-color: var(--border);
+    box-shadow: 0 1px 2px rgba(42, 22, 48, 0.04), 0 18px 38px -26px rgba(142, 42, 208, 0.35);
+}
+
+.vetement-card:hover {
+    border-color: var(--accent-doux);
+    box-shadow: 0 24px 40px -24px rgba(190, 30, 115, 0.45);
+}
+
+.vetement-photo {
+    background: var(--clair-photo);
+    margin: 8px 8px 0;
+    border-radius: 16px;
+}
+
+.zone-photo {
+    background: var(--clair-photo);
+    border-color: var(--accent-doux);
+}
+
+.zone-photo-icone {
+    background: var(--degrade);
+    color: #ffffff;
+    border: none;
+}
+
+input[type="text"]:focus,
+select:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(214, 36, 122, 0.14);
+}
+
+.hero-pastille {
+    background: #ffffff;
+    color: var(--muted);
+    border: 1px solid var(--border);
+}
+
+.hero-pastille strong {
+    color: var(--accent);
+}
+
+.hero-etapes span {
+    color: var(--accent);
+}
+
+/* Événements */
+.puce-evenement:hover {
+    border-color: var(--accent-doux);
+}
+
+.puce-evenement[aria-checked="true"] {
+    background: var(--degrade);
+    border-color: transparent;
+    box-shadow: 0 16px 30px -16px rgba(190, 30, 115, 0.7);
+}
+
+.puce-evenement[aria-checked="true"] .puce-symbole {
+    color: #ffffff;
+}
+
+.puce-evenement[aria-checked="true"] .puce-styles {
+    color: rgba(255, 255, 255, 0.88);
+}
+
+/* Collage */
+.collage-tenue {
+    background:
+        radial-gradient(circle at 15% 10%, rgba(214, 36, 122, 0.1), transparent 42%),
+        radial-gradient(circle at 88% 92%, rgba(142, 42, 208, 0.1), transparent 45%),
+        #fffafd;
+}
+
+/* Résultat */
+.badge-gemini {
+    background: linear-gradient(135deg, #7c3aed 0%, #be1e73 100%);
+    color: #ffffff;
+}
+
+.utilisateur-avatar {
+    background: var(--degrade);
+    color: #ffffff;
+}
+
+.pastille-couleur {
+    border-color: rgba(42, 22, 48, 0.25);
+}
+
+/* Pied de page prune */
+.pied {
+    background: var(--primary);
+    color: #e9d3e3;
+}
+
+.surtitre,
+.section-entete .surtitre {
+    color: var(--accent);
+}
+
+/* =========================================
+   ACCUEIL ET APPLICATION : STYLE COQUETTE
+   Même univers que la page de connexion.
+   ========================================= */
+
+body {
+    background:
+        radial-gradient(circle, rgba(255, 255, 255, 0.75) 1.3px, transparent 1.8px) 0 0 / 14px 14px,
+        radial-gradient(900px 560px at 100% -8%, rgba(255, 255, 255, 0.8), transparent 60%),
+        linear-gradient(170deg, #fdeef3 0%, #fbe4ec 100%);
+    background-attachment: fixed;
+}
+
+h1, h2, h3 {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-weight: 600;
+    color: var(--primary);
+    letter-spacing: 0;
+}
+
+.logo-script {
+    font-family: 'Great Vibes', cursive;
+    font-weight: 400;
+    color: var(--primary);
+}
+
+.texte-neon {
+    background: none;
+    -webkit-text-fill-color: currentColor;
+    color: #d47c90;
+}
+
+/* Logo de la navigation */
+.logo {
+    font-family: 'Great Vibes', cursive;
+    font-size: 34px;
+    font-weight: 400;
+    color: var(--primary);
+}
+
+.logo-marque {
+    color: var(--primary);
+}
+
+.entete,
+.entete.defile {
+    background: rgba(255, 245, 248, 0.88);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+    border-bottom: 2px dashed rgba(224, 138, 165, 0.35);
+}
+
+.navigation-liens a {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--primary);
+}
+
+.navigation-liens a:hover {
+    background: var(--sable);
+    color: var(--accent);
+}
+
+/* Boutons vieux rose à double contour */
+.bouton {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 19px;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+}
+
+.bouton-principal,
+.navigation-liens a.navigation-cta {
+    background: var(--degrade);
+    color: #ffffff;
+    border: 2px solid #ffffff;
+    outline: 2px dashed #e7a9ba;
+    outline-offset: 2px;
+    box-shadow: 0 12px 24px -14px rgba(160, 70, 100, 0.8);
+}
+
+.bouton-principal:hover,
+.navigation-liens a.navigation-cta:hover {
+    background: linear-gradient(135deg, #c25e7b 0%, #9e3f5c 100%);
+}
+
+.bouton-secondaire {
+    background: #fffafb;
+    color: var(--primary);
+    border: 2px dashed #e7a9ba;
+}
+
+.bouton-secondaire:hover {
+    background: var(--sable);
+    color: var(--accent);
+    border-color: var(--accent);
+}
+
+/* Surtitres et textes */
+.surtitre,
+.section-entete .surtitre {
+    background: none;
+    padding: 0 14px;
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-style: italic;
+    font-size: 19px;
+    font-weight: 600;
+    letter-spacing: 0;
+    text-transform: none;
+    color: var(--accent);
+    background: linear-gradient(transparent 55%, rgba(233, 150, 175, 0.3) 55%, rgba(233, 150, 175, 0.3) 90%, transparent 90%);
+}
+
+.section-entete h2 {
+    font-size: clamp(38px, 4.6vw, 52px);
+}
+
+.hero-texte h2 {
+    font-size: clamp(46px, 6vw, 76px);
+    line-height: 1.05;
+}
+
+.hero-texte h2 .logo-script {
+    display: inline-block;
+    font-size: 1.2em;
+    line-height: 1;
+}
+
+.hero-etapes span,
+.connexion-etapes span {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-style: italic;
+    font-weight: 700;
+    color: var(--accent);
+}
+
+/* Cartes façon dentelle */
+.carte,
+.vetement-card,
+.infos-tenue,
+.details-vetement {
+    background: #fffafb;
+    border: 2px dashed #f0c3d0;
+    box-shadow: 0 0 0 6px rgba(255, 255, 255, 0.7), 0 22px 40px -26px rgba(160, 70, 100, 0.45);
+}
+
+.vetement-card:hover {
+    border-color: #e08aa5;
+    box-shadow: 0 0 0 6px rgba(255, 255, 255, 0.85), 0 26px 44px -24px rgba(160, 70, 100, 0.55);
+}
+
+.vetement-infos h3,
+.formulaire-titre {
+    font-size: 21px;
+}
+
+.etiquette {
+    background: var(--sable);
+    border-color: transparent;
+    color: var(--primary);
+}
+
+.zone-photo {
+    background: var(--clair-photo);
+    border-color: #e7a9ba;
+}
+
+.zone-photo-icone {
+    background: var(--degrade);
+}
+
+input[type="text"],
+select {
+    background-color: #ffffff;
+    border-color: #f0c3d0;
+    border-radius: 14px;
+}
+
+input[type="text"]:focus,
+select:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(207, 109, 136, 0.18);
+}
+
+/* Événements */
+.puce-evenement {
+    background: #fffafb;
+    border: 2px dashed #f0c3d0;
+}
+
+.puce-symbole {
+    font-family: 'Great Vibes', cursive;
+    font-style: normal;
+    font-size: 34px;
+    color: #d47c90;
+}
+
+.puce-titre {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 20px;
+}
+
+.puce-evenement[aria-checked="true"] {
+    background: var(--degrade);
+    border: 2px solid #ffffff;
+    outline: 2px dashed #e7a9ba;
+    outline-offset: 2px;
+    box-shadow: 0 16px 30px -16px rgba(160, 70, 100, 0.8);
+}
+
+.puce-evenement[aria-checked="true"] .puce-titre,
+.puce-evenement[aria-checked="true"] .puce-symbole {
+    color: #ffffff;
+}
+
+/* Collage et résultat */
+.collage-tenue {
+    background:
+        radial-gradient(circle, rgba(240, 195, 208, 0.55) 1.3px, transparent 1.8px) 0 0 / 16px 16px,
+        #fffafb;
+    border: 2px dashed #f0c3d0;
+}
+
+.collage-tenue::after {
+    font-family: 'Great Vibes', cursive;
+    font-size: 22px;
+    font-style: normal;
+    color: rgba(168, 74, 102, 0.5);
+}
+
+.badge-gemini {
+    background: var(--degrade);
+    color: #ffffff;
+}
+
+.note-style {
+    color: var(--accent);
+}
+
+.explication-tenue {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 19px;
+    font-weight: 500;
+}
+
+.utilisateur-avatar {
+    background: var(--degrade);
+    color: #ffffff;
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 18px;
+}
+
+/* Pied de page */
+.pied {
+    background: #3b1f1a;
+    color: #f6d9e2;
+    border-top: none;
+}
+
+/* =========================================
+   ACCUEIL COQUETTE : « JE N'AI RIEN À ME METTRE ! »
+   ========================================= */
+
+.hero.hero-coquette {
+    position: relative;
+    display: block;
+    max-width: none;
+    margin: 0;
+    padding: 64px 28px 40px;
+    min-height: 0;
+    overflow: hidden;
+    isolation: isolate;
+    background: transparent;
+}
+
+.hero-centre {
+    position: relative;
+    max-width: 640px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.hero-noeud {
+    display: block;
+    width: 150px;
+    margin: 0 auto -18px;
+    position: relative;
+    z-index: 2;
+    filter: drop-shadow(0 6px 8px rgba(201, 98, 127, 0.25));
+}
+
+/* Titre sur un coup de pinceau rose */
+.hero-titre {
+    position: relative;
+    display: inline-block;
+    padding: 26px 46px 22px;
+    line-height: 1;
+    isolation: isolate;
+}
+
+.hero-titre::before {
+    content: "";
+    position: absolute;
+    inset: 8px -6px 0;
+    z-index: -1;
+    background: linear-gradient(100deg, rgba(246, 196, 212, 0.95), rgba(251, 214, 225, 0.85) 60%, rgba(246, 196, 212, 0.7));
+    border-radius: 46% 54% 42% 58% / 58% 40% 60% 42%;
+    transform: rotate(-3deg);
+    filter: blur(1px);
+}
+
+.hero-titre-haut {
+    display: block;
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-weight: 700;
+    font-size: clamp(46px, 6.2vw, 82px);
+    color: #3b1f1a;
+    transform: rotate(-3deg);
+}
+
+.hero-titre-script {
+    display: block;
+    font-family: 'Great Vibes', cursive;
+    font-weight: 400;
+    font-size: clamp(60px, 8vw, 108px);
+    color: #b8506e;
+    transform: rotate(-3deg);
+    margin-top: -4px;
+}
+
+.hero-coeur {
+    position: absolute;
+    width: 46px;
+    transform: rotate(-6deg);
+}
+
+.hero-coeur-1 { right: -18px; top: 30%; }
+.hero-coeur-2 { right: 18px; bottom: -14px; width: 34px; animation-delay: -1.2s; }
+
+@keyframes battre-coeur {
+    0%, 100% { transform: scale(1) rotate(-6deg); }
+    50%      { transform: scale(1.15) rotate(4deg); }
+}
+
+.hero-coquette .hero-description {
+    max-width: 480px;
+    margin: 26px auto 0;
+    font-size: 20px;
+    line-height: 1.5;
+    color: #5a3a3d;
+}
+
+.hero-coquette .hero-description strong {
+    color: #3b1f1a;
+}
+
+.hero-separateur {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    margin: 18px auto 22px;
+    max-width: 300px;
+}
+
+.hero-separateur::before,
+.hero-separateur::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: #e3a7b9;
+}
+
+.hero-separateur-coeur {
+    width: 22px;
+}
+
+.hero-cta {
+    min-width: min(100%, 420px);
+    font-size: 23px;
+    padding: 14px 34px;
+}
+
+.hero-compteur {
+    margin-top: 16px;
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-style: italic;
+    font-size: 18px;
+    color: #6b4a4f;
+}
+
+.hero-compteur strong {
+    font-style: normal;
+    font-size: 22px;
+    color: #b8506e;
+}
+
+/* Les trois cartes */
+.hero-cartes {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    margin-top: 28px;
+}
+
+.hero-carte-lien {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    padding: 20px 14px 18px;
+    border-radius: 22px;
+    background: rgba(255, 250, 251, 0.82);
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+    border: 2px solid #ffffff;
+    box-shadow: 0 0 0 1px #f2d3dd, 0 18px 34px -22px rgba(160, 70, 100, 0.55);
+    text-decoration: none;
+    color: #6b4a4f;
+    transition: box-shadow var(--transition);
+}
+
+.hero-carte-lien:hover {
+    box-shadow: 0 0 0 1px #e7a9ba, 0 24px 40px -22px rgba(160, 70, 100, 0.7);
+}
+
+.hero-carte-icone {
+    width: 46px;
+    color: #b8506e;
+    margin-bottom: 6px;
+}
+
+.hero-carte-icone svg {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.hero-carte-lien strong {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 21px;
+    color: #3b1f1a;
+}
+
+.hero-carte-lien span:last-child {
+    font-size: 14px;
+    line-height: 1.4;
+}
+
+@media (max-width: 760px) {
+    .hero.hero-coquette {
+        padding: 40px 18px 48px;
+        min-height: 0;
+    }
+
+    .hero-titre {
+        padding: 20px 22px 16px;
+    }
+
+    .hero-cartes {
+        grid-template-columns: 1fr;
+    }
+
+    .hero-cta {
+        font-size: 20px;
+    }
+}
+
+.hero-centre::before {
+    content: "";
+    position: absolute;
+    inset: 12% -10% 18%;
+    z-index: -1;
+    background: radial-gradient(closest-side, rgba(253, 238, 243, 0.92), rgba(253, 238, 243, 0.6) 60%, transparent);
+}
+
+.hero-carte-icone {
+    height: 46px;
+    display: grid;
+    place-items: center;
+}
+
+.hero-carte-icone svg {
+    max-height: 46px;
+}
+
+.hero-coeur-1 { right: 0; }
+
+
+/* =========================================
+   ÉCRAN DE CONNEXION COQUETTE (v18)
+   ========================================= */
+
+
+
+.connexion,
+.chargement-auth {
+    --muted: #7d5a5f;
+    --border: #efc9d4;
+    --accent: #c9627f;
+    color: #3b1f1a;
+}
+
+body.non-connecte,
+body.auth-verification {
+    background: #fbe6ec;
+}
+
+.connexion {
+    grid-template-columns: 1fr;
+    background:
+        radial-gradient(circle, rgba(255, 255, 255, 0.7) 1.3px, transparent 1.8px) 0 0 / 14px 14px,
+        radial-gradient(circle at 80% 10%, rgba(255, 255, 255, 0.7), transparent 45%),
+        linear-gradient(160deg, #fbe3ea 0%, #f7d6e0 100%);
+}
+
+.connexion-visuel {
+    display: none;
+}
+
+.connexion-panneau {
+    background: transparent;
+    gap: 18px;
+    padding-top: 36px;
+    min-height: 100vh;
+}
+
+/* Logo en écriture manuscrite */
+.connexion-marque {
+    text-align: center;
+}
+
+.connexion-cintre {
+    display: block;
+    width: 96px;
+    margin: 0 auto -6px;
+}
+
+.connexion-cintre-svg {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.connexion h1.connexion-titre {
+    font-family: 'Great Vibes', 'Playfair Display', cursive;
+    font-weight: 400;
+    font-size: clamp(54px, 6vw, 78px);
+    line-height: 1.05;
+    color: #3b1f1a;
+    letter-spacing: 0;
+}
+
+.connexion .texte-neon {
+    color: #e08aa5;
+    background: none;
+    -webkit-text-fill-color: currentColor;
+    text-shadow: none;
+}
+
+.connexion-slogan {
+    display: inline-block;
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-style: italic;
+    font-weight: 600;
+    font-size: 22px;
+    color: #4a2a25;
+    padding: 0 18px;
+    background: linear-gradient(transparent 55%, rgba(233, 150, 175, 0.35) 55%, rgba(233, 150, 175, 0.35) 88%, transparent 88%);
+}
+
+/* Carte en dentelle */
+.connexion-carte {
+    position: relative;
+    width: min(100%, 480px);
+    text-align: center;
+    background: #fff7f9;
+    border: 2px dashed #efbfcd;
+    border-radius: 30px;
+    outline: 8px solid #fffafb;
+    outline-offset: 4px;
+    box-shadow:
+        0 0 0 13px rgba(255, 255, 255, 0.55),
+        0 30px 60px -30px rgba(160, 70, 100, 0.45);
+    padding: 54px 40px 30px;
+    margin-top: 26px;
+}
+
+.connexion-noeud {
+    position: absolute;
+    left: 50%;
+    top: -40px;
+    width: 170px;
+    translate: -50% 0;
+    filter: drop-shadow(0 6px 8px rgba(201, 98, 127, 0.25));
+}
+
+@keyframes noeud-connexion {
+    0%, 100% { transform: rotate(-2deg); }
+    50%      { transform: rotate(2deg); }
+}
+
+.connexion-carte-titre {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 40px;
+    font-weight: 600;
+    color: #3b1f1a;
+    margin-bottom: 4px;
+}
+
+.connexion-texte {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-style: italic;
+    font-size: 19px;
+    color: #6b4a4f;
+    margin-bottom: 26px;
+}
+
+.connexion .bouton-microsoft {
+    width: 100%;
+    background: #d47c90;
+    color: #ffffff;
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 22px;
+    font-weight: 600;
+    padding: 12px 24px;
+    border-radius: 999px;
+    border: 2px solid #fff;
+    outline: 2px dashed #e7a9ba;
+    outline-offset: 3px;
+    box-shadow: 0 12px 24px -14px rgba(160, 70, 100, 0.8);
+    white-space: nowrap;
+}
+
+.connexion .bouton-microsoft:hover {
+    background: #c56a80;
+}
+
+.bouton-microsoft .fleche {
+    font-size: 20px;
+    transition: transform var(--transition);
+}
+
+.bouton-microsoft:hover .fleche {
+    transform: translateX(4px);
+}
+
+.logo-microsoft {
+    background: #ffffff;
+    border-radius: 3px;
+}
+
+.connexion-note {
+    color: #7d5a5f;
+    margin-top: 18px;
+}
+
+.connexion-etapes {
+    border-top: 1px solid #efc9d4;
+    justify-content: center;
+    color: #6b4a4f;
+}
+
+.connexion-etapes span {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-style: italic;
+    font-weight: 700;
+    color: #c9627f;
+}
+
+.connexion-pied {
+    color: #7d5a5f;
+}
+
+.chargement-auth {
+    background: #fbe6ec;
+}
+
+.chargement-auth .chargeur-sombre {
+    border-color: rgba(201, 98, 127, 0.25);
+    border-top-color: #c9627f;
+}
+
+@media (max-width: 560px) {
+    .connexion-slogan {
+        font-size: 19px;
+        padding: 0 8px;
+    }
+
+    .connexion-carte {
+        padding: 50px 22px 26px;
+    }
+
+    .connexion .bouton-microsoft {
+        font-size: 18px;
+        padding: 12px 14px;
+        gap: 8px;
+    }
 }

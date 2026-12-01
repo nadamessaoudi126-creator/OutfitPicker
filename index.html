@@ -9,7 +9,7 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="style.css?v=17">
+    <link rel="stylesheet" href="style.css?v=18">
 </head>
 
 <body class="auth-verification">
@@ -25,43 +25,23 @@
 
     <main id="ecranConnexion" class="connexion" hidden>
 
-        <section class="connexion-visuel" aria-hidden="true">
-            <div class="connexion-visuel-contenu">
-                <p class="surtitre">Votre dressing, dans le cloud</p>
-                <p class="connexion-citation">
-                    «&nbsp;Le style, c'est une façon de dire qui vous êtes
-                    sans avoir à parler.&nbsp;»
-                </p>
-            </div>
-            <div class="connexion-cartes">
-                <div class="hero-carte hero-carte-1">
-                    <span class="hero-nuancier" style="--teinte: #e9dccb"></span>
-                    <span class="hero-etiquette">Beige</span>
-                </div>
-                <div class="hero-carte hero-carte-2">
-                    <span class="hero-nuancier" style="--teinte: #5b4334"></span>
-                    <span class="hero-etiquette">Chocolat</span>
-                </div>
-                <div class="hero-carte hero-carte-3">
-                    <span class="hero-nuancier" style="--teinte: #c9a27e"></span>
-                    <span class="hero-etiquette">Camel</span>
-                </div>
-            </div>
-        </section>
+        <section class="connexion-visuel" aria-hidden="true"></section>
 
         <section class="connexion-panneau" aria-labelledby="connexionTitre">
+            <div class="connexion-marque">
+                <span class="connexion-cintre"><svg class="connexion-cintre-svg" viewBox="0 0 120 70" aria-hidden="true" focusable="false"><path d="M60 22a8 8 0 1 1 8-8" fill="none" stroke="#3b1f1a" stroke-width="3.4" stroke-linecap="round"/><path d="M60 22v5L10 58a3 3 0 0 0 1.8 5.5h96.4a3 3 0 0 0 1.8-5.5L60 27" fill="none" stroke="#3b1f1a" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round"/><g transform="translate(60 34) scale(0.55)"><path d="M0 0 C-10 -14 -26 -10 -24 2 C-22 12 -8 8 0 0 Z M0 0 C10 -14 26 -10 24 2 C22 12 8 8 0 0 Z" fill="#f2a7bd" stroke="#c9627f" stroke-width="2"/><path d="M-2 2 L-10 22 L-5 20 L-3 25 L1 4 M2 2 L10 22 L5 20 L3 25 L-1 4" fill="#f2a7bd" stroke="#c9627f" stroke-width="2"/><ellipse cx="0" cy="1" rx="4.5" ry="5" fill="#f2a7bd" stroke="#c9627f" stroke-width="2"/></g></svg></span>
+                <h1 id="connexionTitre" class="connexion-titre">Outfit<span class="texte-neon">Picker</span></h1>
+                <p class="connexion-slogan">Ta garde-robe intelligente</p>
+            </div>
+
             <div class="connexion-carte">
 
-                <span class="logo connexion-logo">
-                    <span class="logo-marque" aria-hidden="true">O</span>
-                    OutfitPicker
-                </span>
+                <svg class="connexion-noeud" viewBox="-60 -26 120 64" aria-hidden="true" focusable="false"><defs><linearGradient id="degradeNoeud" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbd0dc"/><stop offset="1" stop-color="#eea0b8"/></linearGradient></defs><path d="M-4 4 C-20 18 -40 26 -56 34 M4 4 C20 18 40 26 56 34" fill="none" stroke="#eea0b8" stroke-width="5" stroke-linecap="round"/><path d="M0 0 C-14 -26 -54 -24 -50 0 C-46 20 -16 14 0 0 Z M0 0 C14 -26 54 -24 50 0 C46 20 16 14 0 0 Z" fill="url(#degradeNoeud)" stroke="#d47c97" stroke-width="2"/><path d="M-6 -2 C-20 -12 -36 -12 -40 -2 M6 -2 C20 -12 36 -12 40 -2" fill="none" stroke="#ffffff" stroke-opacity="0.7" stroke-width="2" stroke-linecap="round"/><ellipse cx="0" cy="1" rx="8" ry="9" fill="url(#degradeNoeud)" stroke="#d47c97" stroke-width="2"/></svg>
 
-                <h1 id="connexionTitre">Bon retour&nbsp;!</h1>
+                <h2 class="connexion-carte-titre">Connexion</h2>
 
                 <p class="connexion-texte">
-                    Connectez-vous pour retrouver votre garde-robe
-                    et composer vos tenues avec Gemini.
+                    Crée, organise et compose tes tenues <span aria-hidden="true">♡</span>
                 </p>
 
                 <a id="boutonConnexion" class="bouton bouton-microsoft" href="/.auth/login/aad?post_login_redirect_uri=/">
@@ -72,6 +52,7 @@
                         <rect x="11" y="11" width="9" height="9" fill="#ffb900"/>
                     </svg>
                     Se connecter avec Microsoft
+                    <span class="fleche" aria-hidden="true">→</span>
                 </a>
 
                 <p class="connexion-note">
@@ -100,8 +81,8 @@
     <header class="entete">
         <nav class="navigation" aria-label="Navigation principale">
             <a class="logo" href="#accueil">
-                <span class="logo-marque" aria-hidden="true">O</span>
-                OutfitPicker
+                <span class="logo-marque" aria-hidden="true"><svg class="icone-cintre" viewBox="0 0 48 32" aria-hidden="true" focusable="false"><path d="M24 9.5a4 4 0 1 1 4-4" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><path d="M24 9.5v2.5L4.5 24.5a2.5 2.5 0 0 0 1.4 4.5h36.2a2.5 2.5 0 0 0 1.4-4.5L24 12" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/></svg></span>
+                <span class="logo-script">Outfit<span class="texte-neon">Picker</span></span>
             </a>
 
             <div class="navigation-liens">
@@ -129,52 +110,60 @@
         <!-- ACCUEIL -->
         <!-- ============================= -->
 
-        <section id="accueil" class="hero">
+        <section id="accueil" class="hero hero-coquette">
 
-            <div class="hero-texte">
-                <p class="surtitre">Votre dressing, dans le cloud</p>
+            <div class="hero-centre">
+                <svg class="hero-noeud" viewBox="-60 -26 120 64" aria-hidden="true" focusable="false"><defs><linearGradient id="degradeNoeudHero" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbd0dc"/><stop offset="1" stop-color="#eea0b8"/></linearGradient></defs><path d="M-4 4 C-20 18 -40 26 -56 34 M4 4 C20 18 40 26 56 34" fill="none" stroke="#eea0b8" stroke-width="5" stroke-linecap="round"/><path d="M0 0 C-14 -26 -54 -24 -50 0 C-46 20 -16 14 0 0 Z M0 0 C14 -26 54 -24 50 0 C46 20 16 14 0 0 Z" fill="url(#degradeNoeudHero)" stroke="#d47c97" stroke-width="2"/><path d="M-6 -2 C-20 -12 -36 -12 -40 -2 M6 -2 C20 -12 36 -12 40 -2" fill="none" stroke="#ffffff" stroke-opacity="0.7" stroke-width="2" stroke-linecap="round"/><ellipse cx="0" cy="1" rx="8" ry="9" fill="url(#degradeNoeudHero)" stroke="#d47c97" stroke-width="2"/></svg>
 
-                <h2>Bienvenue sur OutfitPicker</h2>
+                <h2 class="hero-titre">
+                    <span class="hero-titre-haut">Je n'ai rien</span>
+                    <span class="hero-titre-script">à me mettre&nbsp;!</span>
+                    <svg viewBox="0 0 40 36" class="hero-coeur hero-coeur-1" aria-hidden="true" focusable="false"><path d="M20 32 C8 22 2 16 4 9 C6 3 15 2 20 10 C25 2 34 3 36 9 C38 16 32 22 20 32 Z" fill="none" stroke="#b8506e" stroke-width="2.6" stroke-linejoin="round"/></svg>
+                    <svg viewBox="0 0 40 36" class="hero-coeur hero-coeur-2" aria-hidden="true" focusable="false"><path d="M20 32 C8 22 2 16 4 9 C6 3 15 2 20 10 C25 2 34 3 36 9 C38 16 32 22 20 32 Z" fill="none" stroke="#b8506e" stroke-width="2.6" stroke-linejoin="round"/></svg>
+                </h2>
 
                 <p class="hero-description">
-                    Votre garde-robe intelligente pour chaque occasion.
-                    Photographiez vos pièces, choisissez un événement
-                    et laissez OutfitPicker composer votre tenue.
+                    Laisse <strong>OutfitPicker</strong> transformer tes vêtements
+                    en tenues parfaites pour chaque occasion.
                 </p>
 
-                <div class="hero-actions">
-                    <a class="bouton bouton-principal" href="#garde-robe">
-                        Découvrir ma garde-robe
-                    </a>
-                    <a class="bouton bouton-secondaire" href="#evenements">
-                        Générer une tenue
-                    </a>
+                <div class="hero-separateur" aria-hidden="true">
+                    <svg viewBox="0 0 40 36" class="hero-separateur-coeur" aria-hidden="true" focusable="false"><path d="M20 32 C8 22 2 16 4 9 C6 3 15 2 20 10 C25 2 34 3 36 9 C38 16 32 22 20 32 Z" fill="none" stroke="#b8506e" stroke-width="2.6" stroke-linejoin="round"/></svg>
                 </div>
 
-                <ul class="hero-etapes" aria-label="Fonctionnement">
-                    <li><span>01</span> Ajoutez vos vêtements</li>
-                    <li><span>02</span> Choisissez l'occasion</li>
-                    <li><span>03</span> Découvrez votre look</li>
+                <a class="bouton bouton-principal hero-cta" href="#evenements">
+                    <span aria-hidden="true">✦</span>
+                    Trouver ma tenue
+                    <span aria-hidden="true">→</span>
+                </a>
+
+                <p class="hero-compteur">
+                    <strong id="heroCompteur">—</strong> pièces dans ton dressing
+                </p>
+
+                <ul class="hero-cartes">
+                    <li>
+                        <a class="hero-carte-lien" href="#garde-robe">
+                            <span class="hero-carte-icone"><svg viewBox="0 0 48 34" aria-hidden="true" focusable="false"><path d="M24 10a4.5 4.5 0 1 1 4.5-4.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><path d="M24 10v3L4.5 25.5a2.5 2.5 0 0 0 1.4 4.5h36.2a2.5 2.5 0 0 0 1.4-4.5L24 13" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/></svg></span>
+                            <strong>Ma garde-robe</strong>
+                            <span>Ajoute et organise tes vêtements</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a class="hero-carte-lien" href="#evenements">
+                            <span class="hero-carte-icone"><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M20 8c1.5 8 4 10.5 12 12-8 1.5-10.5 4-12 12-1.5-8-4-10.5-12-12 8-1.5 10.5-4 12-12z" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/><path d="M36 4c.7 3.5 1.8 4.6 5.3 5.3-3.5.7-4.6 1.8-5.3 5.3-.7-3.5-1.8-4.6-5.3-5.3 3.5-.7 4.6-1.8 5.3-5.3zM36 32c.6 2.8 1.4 3.6 4.2 4.2-2.8.6-3.6 1.4-4.2 4.2-.6-2.8-1.4-3.6-4.2-4.2 2.8-.6 3.6-1.4 4.2-4.2z" fill="currentColor"/></svg></span>
+                            <strong>Idées de tenues</strong>
+                            <span>Des associations choisies par l'IA</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a class="hero-carte-lien" href="#evenements">
+                            <span class="hero-carte-icone"><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><rect x="7" y="10" width="34" height="31" rx="5" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M7 19h34M16 6v8M32 6v8" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><g fill="currentColor"><circle cx="17" cy="27" r="2"/><circle cx="24" cy="27" r="2"/><circle cx="31" cy="27" r="2"/><circle cx="17" cy="34" r="2"/><circle cx="24" cy="34" r="2"/></g></svg></span>
+                            <strong>Par occasion</strong>
+                            <span>Université, soirée, formel, sport…</span>
+                        </a>
+                    </li>
                 </ul>
-            </div>
-
-            <div class="hero-visuel" aria-hidden="true">
-                <div class="hero-carte hero-carte-1">
-                    <span class="hero-nuancier" style="--teinte: #e9dccb"></span>
-                    <span class="hero-etiquette">Beige</span>
-                </div>
-                <div class="hero-carte hero-carte-2">
-                    <span class="hero-nuancier" style="--teinte: #5b4334"></span>
-                    <span class="hero-etiquette">Chocolat</span>
-                </div>
-                <div class="hero-carte hero-carte-3">
-                    <span class="hero-nuancier" style="--teinte: #c9a27e"></span>
-                    <span class="hero-etiquette">Camel</span>
-                </div>
-                <div class="hero-pastille">
-                    <strong id="heroCompteur">—</strong>
-                    <span>pièces dans votre dressing</span>
-                </div>
             </div>
 
         </section>
@@ -495,7 +484,7 @@
 
 
     <!-- JAVASCRIPT -->
-    <script src="script.js?v=17"></script>
+    <script src="script.js?v=18"></script>
 
 </body>
 </html>
