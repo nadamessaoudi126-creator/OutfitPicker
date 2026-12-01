@@ -9,9 +9,10 @@ const API_BASE = "https://func-outfitpicker-2026-fzh9g5aza5dmbja5.belgiumcentral
 let gardeRobe = [];
 let derniereTenue = null;
 
-// Autres tenues validées renvoyées par Gemini (affichées par « Autre tenue »)
+// Autres tenues validées renvoyées par l'IA (affichées par « Autre tenue »)
 let alternativesRestantes = [];
 let modeleDerniereTenue = null;
+let sourceDerniereTenue = null;
 let urlApercu = null;
 
 // Résultat de la pré-analyse Gemini de la photo choisie (réutilisé à l'ajout)
@@ -21,8 +22,8 @@ let compteurPreAnalyse = 0;
 // Description visuelle des événements (les valeurs viennent du <select id="evenement">)
 const DESCRIPTIONS_EVENEMENTS = {
     universite: { symbole: "U", styles: "Casual · Sportif" },
-    mariage: { symbole: "M", styles: "Chic" },
-    entretien: { symbole: "E", styles: "Professionnel · Chic" },
+    soiree: { symbole: "So", styles: "Chic · Festif" },
+    formel: { symbole: "F", styles: "Entretien · Réunion" },
     sport: { symbole: "S", styles: "Sportif" },
     sortie: { symbole: "A", styles: "Casual · Chic" }
 };
@@ -979,7 +980,7 @@ async function genererTenue(event) {
         derniereTenue = selection;
 
         afficherInfosTenue({
-            source: "gemini",
+            source: sourceDerniereTenue || "gemini",
             modele: modeleDerniereTenue,
             explication: suivante.explication,
             note_style: suivante.note_style
@@ -991,7 +992,7 @@ async function genererTenue(event) {
     boutonAutre.disabled = true;
 
     bouton.textContent = "Génération en cours…";
-    afficherStatutGeneration("Gemini analyse votre garde-robe…");
+    afficherStatutGeneration("L'IA analyse votre garde-robe…");
 
     try {
 
@@ -1041,6 +1042,7 @@ async function genererTenue(event) {
             )
             : [];
         modeleDerniereTenue = resultat.modele || null;
+        sourceDerniereTenue = resultat.source || null;
 
     } catch (error) {
 
@@ -1121,12 +1123,15 @@ function afficherInfosTenue(resultat) {
 
     infos.replaceChildren();
 
-    const parGemini = resultat.source === "gemini";
+    const parAzure = resultat.source === "azure_openai";
+    const parGemini = resultat.source === "gemini" || parAzure;
 
     const badge = creerElement(
         "span",
         `badge-source ${parGemini ? "badge-gemini" : "badge-secours"}`,
-        parGemini ? "✦ Généré par Gemini" : "Algorithme de secours"
+        parAzure
+            ? "✦ Généré par Azure OpenAI"
+            : parGemini ? "✦ Généré par Gemini" : "Algorithme de secours"
     );
 
     if (parGemini && resultat.modele) {
@@ -1156,7 +1161,7 @@ function afficherInfosTenue(resultat) {
             creerElement(
                 "p",
                 "raison-secours",
-                `Gemini indisponible : ${resultat.raison_secours}`
+                `IA indisponible : ${resultat.raison_secours}`
             )
         );
     }
@@ -1418,6 +1423,7 @@ function reinitialiserTenue() {
 
     alternativesRestantes = [];
     modeleDerniereTenue = null;
+    sourceDerniereTenue = null;
 
     const details =
         document.getElementById("detailsVetement");
